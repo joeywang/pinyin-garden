@@ -21,6 +21,17 @@ describe('progress safety',()=>{
   expect(screen.getByRole('button',{name:'Start first lesson'})).toBeEnabled();
  });
 });
+it('moves keyboard focus into the destination only when the view changes',async()=>{
+ const user=userEvent.setup();render(<App/>);
+ expect(document.body).toHaveFocus();
+ screen.getByRole('button',{name:'Sound chart'}).focus();
+ await user.keyboard('{Enter}');
+ expect(screen.getByRole('main')).toHaveFocus();
+ await user.tab();
+ expect(screen.getByRole('main')).toContainElement(document.activeElement as HTMLElement);
+ await user.keyboard('{Enter}');
+ expect(screen.getByRole('main')).not.toHaveFocus();
+});
 describe('first lesson',()=>{
  it('guides a child through listening before saving a completed lesson',async()=>{
   const user=userEvent.setup(); render(<App/>);
