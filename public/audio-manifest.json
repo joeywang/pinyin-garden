@@ -1144,6 +1144,18 @@
       "source": "https://raw.githubusercontent.com/hugolpz/audio-cmn/59dbafbda8b172ffc3b8b295cd5938ae1b3de803/64k/syllabs/cmn-zi4.mp3",
       "bytes": 9564,
       "sha256": "2345ce651f5a5d37c05b43c471f5d4fb0dae4b8c7334795e4cedff527ec43abf"
+    },
+    {
+      "file": "li2.mp3",
+      "source": "https://raw.githubusercontent.com/hugolpz/audio-cmn/59dbafbda8b172ffc3b8b295cd5938ae1b3de803/64k/syllabs/cmn-li2.mp3",
+      "bytes": 8796,
+      "sha256": "fe89848863298170ae50cdeb860cf333bcb3410bd563e7fd4f70105df43f2804"
+    },
+    {
+      "file": "li4.mp3",
+      "source": "https://raw.githubusercontent.com/hugolpz/audio-cmn/59dbafbda8b172ffc3b8b295cd5938ae1b3de803/64k/syllabs/cmn-li4.mp3",
+      "bytes": 9180,
+      "sha256": "22977f2045d2c622d026aff7920c4f35444d7cef7ed1ee7f53bf3f6ae5e6c369"
     }
   ]
 }

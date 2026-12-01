@@ -37,7 +37,7 @@ def fetch(pair):
                 raise
             time.sleep(1)
 
-pairs = [(s, t) for s in sorted(samples) for t in range(1, 5)] + [('nai', 3), ('cha', 2)]
+pairs = [(s, t) for s in sorted(samples) for t in range(1, 5)] + [('nai', 3), ('cha', 2), ('li', 2), ('li', 4)]
 with concurrent.futures.ThreadPoolExecutor(max_workers=12) as pool:
     manifest = list(pool.map(fetch, pairs))
 (ROOT / 'public/audio-manifest.json').write_text(json.dumps({'repository': REPO, 'commit': commit, 'author': 'Chen Wang', 'license': 'CC-BY-SA (version not specified by upstream)', 'modifications': 'None; original files copied unchanged.', 'files': manifest}, indent=2) + '\n')

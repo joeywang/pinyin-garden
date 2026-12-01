@@ -1,13 +1,14 @@
 import {useEffect, useRef, useState} from 'react';
 import {groups, lessons, markTone, practiceSyllables, sounds, storageKey, tones, type Sound} from './data';
 import ThemeControl,{useTheme} from './ThemeControl';
+import DrawTone from './DrawTone';
 import Fishing from './Fishing';
 import GardenMarket from './GardenMarket';
 import './style.css';
 import './theme.css';
 
 declare global {interface Window {__PINYIN_AUDIO__?:Record<string,string>;__PINYIN_MANIFEST__?:string;}}
-type Page='learn'|'chart'|'tones'|'parents'|'market'|'fishing';
+type Page='learn'|'chart'|'tones'|'parents'|'market'|'fishing'|'draw';
 type Progress={completed:string[]; toneRounds:number};
 const emptyProgress:Progress={completed:[],toneRounds:0};
 function readProgress():Progress {
@@ -108,6 +109,7 @@ export default function App(){
     {celebrate&&<div className="celebration" role="status"><span aria-hidden="true">🌼</span><div><b>Your garden is growing!</b><p>You explored a new family of sounds. A lovely place to stop—or try a little more.</p></div><button className="text-button" onClick={()=>setCelebrate(false)} aria-label="Dismiss celebration">×</button></div>}
     <section className="hero"><div className="hero-copy"><span className="eyebrow"><span className="green-dot"/> A LITTLE EVERY DAY. A WORLD OF DISCOVERY.</span><h1>Little sounds.<br/><em>Big adventures.</em></h1><p>A playful first step into Mandarin.<br/>Listen, have a go, and grow your very own pinyin garden.</p><button className="primary large" onClick={()=>startLesson(nextLesson<0?0:nextLesson)}>{progress.completed.length?'Keep exploring':'Start first lesson'} <span aria-hidden="true">→</span></button><div className="hero-meta"><span>◷ 3–5 little minutes</span><span>🌿 Learn together, at your pace</span></div></div><div className="hero-picture"><GardenArt/><span className="picture-caption">Hello, little explorer! 你好呀</span></div></section>
     <section className="play-banner"><span className="banner-icon" aria-hidden="true">🧺</span><div><span className="eyebrow">OPTIONAL ADVENTURE · 花园小铺</span><h2>Help Panda shop for Grandma.</h2><p>Build three words, then read the shop signs.</p></div><button className="secondary" onClick={()=>navigate('market')}>Visit Garden Market</button></section>
+    <section className="play-banner"><span className="banner-icon" aria-hidden="true">✎</span><div><span className="eyebrow">LISTEN AND DRAW</span><h2>Which way does the voice go?</h2><p>Listen to a sound, then draw its journey.</p></div><button className="secondary" onClick={()=>navigate('draw')}>Draw what you hear</button></section>
     <section className="play-banner"><span className="banner-icon" aria-hidden="true">🐟</span><div><span className="eyebrow">LOTUS POND · 字字钓鱼</span><h2>Catch a familiar character.</h2><p>Spot your market words hiding inside bigger words.</p></div><button className="secondary" onClick={()=>navigate('fishing')}>Go fishing</button></section>
     <section className="learning-section"><div className="section-heading"><div><span className="eyebrow">ONE LITTLE STEP AT A TIME</span><h2>Your growing path</h2></div><div className="progress-pill">🌼 {progress.completed.length} / {lessons.length} flowers</div></div><p className="section-description">Start with vowels, then meet their friends. Every lesson is ready when you are.</p>
      <div className="lesson-grid">{lessons.map((l,i)=>{const completed=progress.completed.includes(l.id);return <button key={l.id} className={`path-card ${completed?'completed':i===(nextLesson<0?0:nextLesson)?'recommended':''}`} onClick={()=>startLesson(i)} aria-label={`${l.title}: ${l.subtitle}${completed?' · completed':''}`}><div className="path-top"><span className="path-icon" aria-hidden="true">{l.emoji}</span><span className="step-label">{completed?'✓ EXPLORED':`STEP ${String(i+1).padStart(2,'0')}`}</span></div><h3>{l.title}</h3><p>{l.subtitle}</p><span className="card-bottom">{completed?'Visit again':i===(nextLesson<0?0:nextLesson)?'Let’s begin':'Explore sounds'}<span aria-hidden="true">↗</span></span></button>;})}</div>
@@ -116,6 +118,7 @@ export default function App(){
     <div className="parent-tip"><span aria-hidden="true">💛</span><p><b>A little note for grown-ups</b> Pinyin letters don’t always sound like English letters. Listen first, copy together, and celebrate the trying.</p></div>
    </>:null}
 
+   {page==='draw'&&<DrawTone play={play} home={()=>navigate('learn')}/>}
    {page==='fishing'&&<Fishing play={play} stop={stopAudio} home={()=>navigate('learn')}/>}
    {page==='market'&&<GardenMarket play={play} stop={stopAudio} home={()=>navigate('learn')}/>}
    {page==='chart'&&<section className="chart-section"><div className="section-intro"><span className="eyebrow">A GARDEN FULL OF SOUNDS</span><h1>Tap. Listen. Have a go.</h1><p>Explore the building blocks of pinyin. Start with the little vowels.</p></div>
