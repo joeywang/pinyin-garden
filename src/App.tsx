@@ -44,6 +44,12 @@ export default function App(){
  const [progress,setProgress]=useState(readProgress);
  const [saveError,setSaveError]=useState(false);
  const [lessonIndex,setLessonIndex]=useState<number|null>(null);
+ const mainRef=useRef<HTMLElement>(null);
+ const view=lessonIndex===null?page:`lesson-${lessonIndex}`;
+ const previousView=useRef(view);
+ useEffect(()=>{
+  if(previousView.current!==view){previousView.current=view;mainRef.current?.focus();}
+ },[view]);
  const [step,setStep]=useState(0);
  const [heard,setHeard]=useState(false);
  const [celebrate,setCelebrate]=useState(false);
@@ -96,7 +102,7 @@ export default function App(){
    <button className={`parent-button ${page==='parents'?'active':''}`} onClick={()=>navigate('parents')}>For grown-ups <span aria-hidden="true">↗</span></button>
   </header>
   <div className="appearance-bar"><ThemeControl theme={themePreference}/></div>
-  <main id="main" tabIndex={-1}>
+  <main id="main" tabIndex={-1} ref={mainRef}>
    {audioError&&<div className="error-banner" role="alert">{audioError}</div>}
    {saveError&&<div className="error-banner" role="status">This browser cannot save progress. You can still play; flowers may disappear when you close this page.</div>}
    {page==='learn'&&currentLesson&&currentSound?<section className="lesson-view">
