@@ -12,6 +12,7 @@ js = (dist / js_path).read_text().replace('</script', r'<\/script')
 css = (dist / css_path).read_text()
 audio = {p.name: 'data:audio/mpeg;base64,' + base64.b64encode(p.read_bytes()).decode() for p in sorted((dist / 'audio').glob('*.mp3'))}
 manifest = json.loads((dist / 'audio-manifest.json').read_text())
+manifest['whole_word_recordings'] = json.loads((dist / 'fishing-credits.json').read_text())
 bootstrap = 'window.__PINYIN_AUDIO__=' + json.dumps(audio) + ';window.__PINYIN_MANIFEST__=URL.createObjectURL(new Blob([' + json.dumps(json.dumps(manifest)) + '],{type:"application/json"}));'
 theme = (dist / 'theme-init.js').read_text()
 html = re.sub(r'<script[^>]+src="[^"]*theme-init\.js"[^>]*></script>', lambda _: '<script>' + theme + '</script>', html)

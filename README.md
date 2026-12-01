@@ -32,6 +32,10 @@ TEST_COLOR_SCHEME=dark npx playwright test
 
 Playwright automatically starts an isolated local preview server. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an existing Chromium executable instead. CI runs unit tests, production builds and browser tests in light and dark modes. CI does not deploy the website.
 
+## Character Fishing · 字字钓鱼
+
+Choose **Go fishing** from the garden. Tap a familiar market character within 牛奶, 米饭 or 红茶 to reveal the meaning and hear the recorded whole word. Peek and retry freely. No score is stored. The three additional recordings by Yue Tan are included unchanged in the offline export; see `public/fishing-credits.json` for source URLs and hashes.
+
 ## Learning assets
 
 Recordings are unmodified syllables by Chen Wang, from `hugolpz/audio-cmn`. Source manifests in `public/` include commit-pinned original URLs, attribution, byte counts and SHA-256 hashes. Original attribution is preserved in `public/credits/`. Asset-fetch scripts under `scripts/` download the originals from upstream.

@@ -1,0 +1,29 @@
+[
+  {
+    "file": "word-niunai.mp3",
+    "word": "牛奶",
+    "author": "Yue Tan",
+    "source": "https://raw.githubusercontent.com/hugolpz/audio-cmn/59dbafbda8b172ffc3b8b295cd5938ae1b3de803/64k/hsk/cmn-%E7%89%9B%E5%A5%B6.mp3",
+    "license": "CC BY-SA (see upstream audio-cmn HSK credits)",
+    "sha256": "4f9635da3f0115317f67bbe3b1fb8f1ecc4d1f50e67927869938f34a6a8cc5d8",
+    "bytes": 11492
+  },
+  {
+    "file": "word-mifan.mp3",
+    "word": "米饭",
+    "author": "Yue Tan",
+    "source": "https://raw.githubusercontent.com/hugolpz/audio-cmn/59dbafbda8b172ffc3b8b295cd5938ae1b3de803/64k/hsk/cmn-%E7%B1%B3%E9%A5%AD.mp3",
+    "license": "CC BY-SA (see upstream audio-cmn HSK credits)",
+    "sha256": "ccdfca59dad9c0bc5c88bff4b9bbd3f9d403954e6538ec1ae0374ac761490101",
+    "bytes": 11074
+  },
+  {
+    "file": "word-hongcha.mp3",
+    "word": "红茶",
+    "author": "Yue Tan",
+    "source": "https://raw.githubusercontent.com/hugolpz/audio-cmn/59dbafbda8b172ffc3b8b295cd5938ae1b3de803/64k/hsk/cmn-%E7%BA%A2%E8%8C%B6.mp3",
+    "license": "CC BY-SA (see upstream audio-cmn HSK credits)",
+    "sha256": "65b75abf47b83cff2ee88518e654e8b403c2709e450786174641c70ab1d4a7b9",
+    "bytes": 11492
+  }
+]
