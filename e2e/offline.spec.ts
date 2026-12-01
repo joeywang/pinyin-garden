@@ -22,6 +22,6 @@ test('single-file download works without a server or network, with real audio an
  const manifest=page.getByRole('link',{name:'View recording sources & checksums ↗'});
  await expect(manifest).toHaveAttribute('href',/^blob:/);
  const payload=await manifest.evaluate(async el=>await (await fetch((el as HTMLAnchorElement).href)).json());
- expect(payload.files.length).toBe(188);
+ expect(payload.files.length).toBe(190);
  expect(remoteRequests).toEqual([]);expect(errors).toEqual([]);
 });

@@ -6,6 +6,18 @@
   "modifications": "None; original files copied unchanged.",
   "files": [
     {
+      "file": "nai3.mp3",
+      "source": "https://raw.githubusercontent.com/hugolpz/audio-cmn/59dbafbda8b172ffc3b8b295cd5938ae1b3de803/64k/syllabs/cmn-nai3.mp3",
+      "bytes": 11294,
+      "sha256": "5265b001571da905423112beb23c779c9f89741e6c3caa6b12c22b91b9979f56"
+    },
+    {
+      "file": "cha2.mp3",
+      "source": "https://raw.githubusercontent.com/hugolpz/audio-cmn/59dbafbda8b172ffc3b8b295cd5938ae1b3de803/64k/syllabs/cmn-cha2.mp3",
+      "bytes": 10334,
+      "sha256": "7f94986a49694342b977be9f4c0d9b6a6b64477840ca4ccd21edd1cb63e1de93"
+    },
+    {
       "file": "a1.mp3",
       "source": "https://raw.githubusercontent.com/hugolpz/audio-cmn/59dbafbda8b172ffc3b8b295cd5938ae1b3de803/64k/syllabs/cmn-a1.mp3",
       "bytes": 8794,

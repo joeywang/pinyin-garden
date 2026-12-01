@@ -1,6 +1,6 @@
 # Pinyin Garden
 
-Guided Mandarin sound lessons, interactive sound chart, tone games and 188 self-hosted recordings. Optional single-file offline HTML export.
+Guided Mandarin sound lessons, interactive sound chart, tone games and 190 self-hosted recordings. In **Garden Market (花园小铺)**, learners build mǐ, nǎi and chá and recognise 米, 奶 and 茶 on a shopping list. This optional activity keeps results in-session without changing lesson flowers or listening totals. Optional single-file offline HTML export.
 
 Live site: https://pinyin.reallyenglish.cn
 
