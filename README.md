@@ -1,6 +1,6 @@
 # Pinyin Garden
 
-Guided Mandarin sound lessons, interactive sound chart, tone games and 188 self-hosted recordings. Optional single-file offline HTML export.
+Guided Mandarin sound lessons, interactive sound chart, tone games and 192 self-hosted syllable recordings. In **Garden Market (花园小铺)**, learners build mǐ, nǎi and chá and recognise 米, 奶 and 茶 on a shopping list. This optional activity keeps results in-session without changing lesson flowers or listening totals. In **Draw what you hear**, draw the change in pitch for má and mà, then try lí or lì without a model. On paper, draw first and use the direction buttons to check. Only the start and end heights matter; nothing is saved. Optional single-file offline HTML export.
 
 Live site: https://pinyin.reallyenglish.cn
 
@@ -31,6 +31,10 @@ TEST_COLOR_SCHEME=dark npx playwright test
 ```
 
 Playwright automatically starts an isolated local preview server. Set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to use an existing Chromium executable instead. CI runs unit tests, production builds and browser tests in light and dark modes. CI does not deploy the website.
+
+## Character Fishing · 字字钓鱼
+
+Choose **Go fishing** from the garden. Tap a familiar market character within 牛奶, 米饭 or 红茶 to reveal the meaning and hear the recorded whole word. Peek and retry freely. No score is stored. The three additional recordings by Yue Tan are included unchanged in the offline export; see `public/fishing-credits.json` for source URLs and hashes.
 
 ## Learning assets
 
